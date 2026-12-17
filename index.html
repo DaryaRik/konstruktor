@@ -43,8 +43,8 @@ h2.sec span{color:#00E676}
 .preset-name{font-size:17px;font-weight:700;margin-bottom:6px}
 .preset-desc{font-size:13px;color:#aaa;margin-bottom:10px}
 .preset-meta{font-size:12px;color:#00E676;font-weight:600}
-.quantity-block,.topics-block{background:#1a1a1a;border-radius:16px;padding:28px;margin-bottom:28px;display:none}
-.quantity-block.visible,.topics-block.visible{display:block}
+.quantity-block,.topics-block,.consult-block{background:#1a1a1a;border-radius:16px;padding:28px;margin-bottom:28px;display:none}
+.quantity-block.visible,.topics-block.visible,.consult-block.visible{display:block}
 .quantity-label{font-size:15px;color:#aaa;margin-bottom:14px}
 .quantity-buttons{display:flex;gap:10px;flex-wrap:wrap}
 .qty-btn{background:#2a2a2a;border:2px solid #3a3a3a;border-radius:10px;padding:12px 20px;color:#fff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:all .2s;min-width:60px}
@@ -65,12 +65,39 @@ h2.sec span{color:#00E676}
 .counter strong{color:#00E676}
 .warning{background:#2a1a1a;border:1px solid #ff4444;border-radius:10px;padding:12px 16px;color:#ff6666;font-size:14px;margin-bottom:14px;display:none}
 .warning.visible{display:block}
+
+/* Консультации */
+.cons-toggle{display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none;margin-bottom:18px}
+.cons-toggle input[type=checkbox]{width:24px;height:24px;accent-color:#00E676;cursor:pointer}
+.cons-toggle span{font-size:16px;font-weight:600}
+.cons-box{display:none;padding-top:4px}
+.cons-box.visible{display:block}
+.cons-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.cons-controls{display:flex;align-items:center;gap:10px}
+.cons-controls input[type=number]{width:70px;text-align:center;padding:10px;border:2px solid #3a3a3a;background:#2a2a2a;color:#fff;border-radius:10px;font-family:inherit;font-weight:700;font-size:18px}
+.cons-controls input[type=number]:focus{outline:none;border-color:#00E676}
+.btn-circle{width:42px;height:42px;border:2px solid #3a3a3a;background:#2a2a2a;color:#fff;border-radius:50%;font-weight:900;font-size:22px;cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;line-height:1}
+.btn-circle:hover{border-color:#00E676;background:#00E676;color:#000}
+.btn-circle:active{transform:scale(.95)}
+.price-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.pcard{border:2px solid #3a3a3a;background:#2a2a2a;padding:18px;border-radius:12px;text-align:center;position:relative;transition:all .2s}
+.pcard.active{border-color:#00E676;background:#142418}
+.pcard-hot{background:linear-gradient(135deg,#1a1a1a 0%,#0d2818 100%)}
+.pcard-num{font-family:'Inter';font-size:15px;font-weight:700;margin-bottom:6px;color:#ddd}
+.pcard-price{font-size:22px;font-weight:800;color:#00E676}
+.pcard-badge{position:absolute;top:-10px;right:-10px;background:#00E676;color:#000;font-size:11px;font-weight:900;letter-spacing:.5px;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+.cons-total{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:#0d0d0d;border:2px dashed #3a3a3a;border-radius:12px;font-size:16px;gap:10px}
+.cons-total strong{font-size:24px;font-weight:800;color:#00E676;white-space:nowrap}
+
 .summary{background:linear-gradient(135deg,#1a1a1a 0%,#0d2818 100%);border:2px solid #00E676;border-radius:16px;padding:28px;margin-bottom:28px}
 .summary h2{font-size:22px;margin-bottom:18px;color:#00E676}
 .summary-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #2a2a2a;font-size:15px;gap:10px}
-.summary-row:last-child{border-bottom:none}
+.summary-row:last-of-type{border-bottom:none}
 .summary-row .label{color:#aaa;flex-shrink:0}
 .summary-row .value{font-weight:600;text-align:right}
+.summary-row.total-row{border-top:2px solid #00E676;margin-top:8px;padding-top:16px;font-size:17px}
+.summary-row.total-row .label{color:#fff;font-weight:700}
+.summary-row.total-row .value{color:#00E676;font-weight:800;font-size:22px}
 .summary-total{font-size:36px;font-weight:800;color:#00E676;text-align:center;margin:20px 0}
 .selected-topics{margin-top:15px;padding-top:15px;border-top:1px solid #2a2a2a}
 .selected-topics h3{font-size:14px;color:#aaa;margin-bottom:10px;font-weight:500}
@@ -83,7 +110,7 @@ h2.sec span{color:#00E676}
 .print-btn{background:#00E676;color:#000;border-color:#00E676}
 .print-btn:hover{background:#00ff88}
 .print-btn:disabled{opacity:.6;cursor:not-allowed}
-@media(max-width:768px){header h1{font-size:28px}.tariffs{grid-template-columns:1fr}.summary-total{font-size:28px}}
+@media(max-width:768px){header h1{font-size:28px}.tariffs{grid-template-columns:1fr}.summary-total{font-size:28px}.price-cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -132,7 +159,7 @@ h2.sec span{color:#00E676}
       <tr><td>Мастер-классы</td><td>до 5</td><td>6–10</td><td class="best">11–15</td><td>—</td></tr>
       <tr><td>Цена за МК</td><td>8 000 ₽</td><td>6 000 ₽</td><td class="best">5 000 ₽</td><td>—</td></tr>
       <tr><td>Итого</td><td>до 40 000 ₽</td><td>36–60 000 ₽</td><td class="best">55–75 000 ₽</td><td>150 000 ₽</td></tr>
-      <tr><td>Личные консультации</td><td>—</td><td>—</td><td class="best">1 вкл.</td><td>10 вкл.</td></tr>
+      <tr><td>Личные консультации</td><td>+ 5 000 ₽/шт</td><td>+ 5 000 ₽/шт</td><td class="best">1 вкл. + доп.</td><td>10 вкл.</td></tr>
       <tr><td>Доступ к базе (ГК)</td><td>3 мес</td><td>3 мес</td><td class="best">6 мес</td><td>6 мес</td></tr>
       <tr><td>Закрытый клуб</td><td>3 мес</td><td>3 мес</td><td class="best">6 мес</td><td>6 мес</td></tr>
       <tr><td>Срок прохождения</td><td>2–3 нед</td><td>1–1,5 мес</td><td class="best">2–2,5 мес</td><td>1 мес</td></tr>
@@ -159,6 +186,45 @@ h2.sec span{color:#00E676}
     <div id="topicsContainer"></div>
   </div>
 
+  <!-- НОВЫЙ БЛОК: Консультации -->
+  <div class="consult-block" id="consultBlock">
+    <h2 class="sec">5. Личные <span>консультации</span></h2>
+    <p style="color:#aaa;margin-bottom:18px;font-size:14px">Добавьте персональные встречи с преподавателем — для глубокого разбора вашего проекта, бизнес-задач или портфолио.</p>
+
+    <label class="cons-toggle">
+      <input type="checkbox" id="consToggle" onchange="toggleConsult()">
+      <span>Добавить консультации</span>
+    </label>
+
+    <div class="cons-box" id="consBox">
+      <div class="cons-row">
+        <label style="font-weight:600">Количество консультаций:</label>
+        <div class="cons-controls">
+          <button type="button" class="btn-circle" onclick="changeConsult(-1)">−</button>
+          <input type="number" id="consQty" min="1" max="20" value="1" onchange="updateConsult()">
+          <button type="button" class="btn-circle" onclick="changeConsult(1)">+</button>
+        </div>
+      </div>
+
+      <div class="price-cards">
+        <div class="pcard" id="pcard1">
+          <div class="pcard-num">1–4 консультации</div>
+          <div class="pcard-price">5 000 ₽/шт</div>
+        </div>
+        <div class="pcard pcard-hot" id="pcard2">
+          <div class="pcard-num">5 и более</div>
+          <div class="pcard-price">4 000 ₽/шт</div>
+          <div class="pcard-badge">выгода 20%</div>
+        </div>
+      </div>
+
+      <div class="cons-total">
+        <span>Стоимость консультаций:</span>
+        <strong id="consTotal">0 ₽</strong>
+      </div>
+    </div>
+  </div>
+
   <div class="summary" id="summary">
     <h2>Твой курс</h2>
     <div class="summary-row"><span class="label">Тариф:</span><span class="value" id="sumTariff">—</span></div>
@@ -166,8 +232,9 @@ h2.sec span{color:#00E676}
     <div class="summary-row"><span class="label">Срок прохождения:</span><span class="value" id="sumDuration">—</span></div>
     <div class="summary-row"><span class="label">Доступ к ГК:</span><span class="value" id="sumGC">—</span></div>
     <div class="summary-row"><span class="label">Закрытый клуб:</span><span class="value" id="sumClub">—</span></div>
-    <div class="summary-row"><span class="label">Консультации:</span><span class="value" id="sumConsult">—</span></div>
-    <div class="summary-total" id="sumTotal">0 ₽</div>
+    <div class="summary-row" id="sumConsultRow" style="display:none"><span class="label">Доп. консультации:</span><span class="value" id="sumConsult">—</span></div>
+    <div class="summary-row"><span class="label">Стоимость МК:</span><span class="value" id="sumMKprice">—</span></div>
+    <div class="summary-row total-row"><span class="label">Итого:</span><span class="value" id="sumTotal">0 ₽</span></div>
     <div class="selected-topics" id="selectedTopicsBlock" style="display:none">
       <h3>Выбранные темы:</h3>
       <ul id="selectedTopicsList"></ul>
@@ -219,7 +286,48 @@ const presets=[
 {name:'Предприниматель',icon:'💼',desc:'Автоматизация бизнеса и выход на заказы',lessons:['Введение в нейросети с нуля','Цифровая лаборатория: Настройка боевой станции','Текстовые нейросети: Твой первый AI-сотрудник','AI-комплекс для малого бизнеса','Бизнес-аналитика: Данные говорят — ИИ переводит','Создание лендинга. Основы','Бриф с заказчиком и ТЗ','Основы маркетинга для работы с ИИ','ИИ ассистенты: ускоряем работу','Контент-план на автомате','Контент-завод: знакомство','Контент-завод: углубление','Чат-боты: знакомство','Автоматизация аналитики — работа с Google Таблицами и Excel с помощью ИИ','Как не бояться первых заказов и спокойно проходить отказы, синдром самозванца','Как презентовать AI-услуги клиенту']}
 ];
 
-let state={tariff:null,quantity:0,selected:[],currentSem:1};
+let state={tariff:null,quantity:0,selected:[],currentSem:1,consultEnabled:false,consultQty:1};
+
+/* ===== Консультации ===== */
+function calcConsultSum(qty){
+  return qty >= 5 ? qty * 4000 : qty * 5000;
+}
+
+function toggleConsult(){
+  const t = document.getElementById('consToggle');
+  state.consultEnabled = t.checked;
+  document.getElementById('consBox').classList.toggle('visible', t.checked);
+  if(!t.checked){
+    state.consultQty = 1;
+    document.getElementById('consQty').value = 1;
+  }
+  updateConsult();
+  updateSummary();
+}
+
+function changeConsult(delta){
+  const input = document.getElementById('consQty');
+  let v = parseInt(input.value) || 1;
+  v = Math.max(1, Math.min(20, v + delta));
+  input.value = v;
+  state.consultQty = v;
+  updateConsult();
+  updateSummary();
+}
+
+function updateConsult(){
+  const input = document.getElementById('consQty');
+  let v = parseInt(input.value);
+  if(isNaN(v) || v < 1) v = 1;
+  if(v > 20) v = 20;
+  input.value = v;
+  state.consultQty = v;
+  const sum = calcConsultSum(v);
+  document.getElementById('consTotal').textContent = sum.toLocaleString('ru-RU') + ' ₽';
+  // подсветка карточки
+  document.getElementById('pcard1').classList.toggle('active', v < 5);
+  document.getElementById('pcard2').classList.toggle('active', v >= 5);
+}
 
 function renderPresets(){
   const c=document.getElementById('presets');
@@ -258,11 +366,26 @@ function applyPreset(i){
 
 function selectTariff(t){
   state.tariff=t;state.quantity=0;state.selected=[];
+  state.consultEnabled=false;state.consultQty=1;
+  document.getElementById('consToggle').checked=false;
+  document.getElementById('consBox').classList.remove('visible');
+  document.getElementById('consQty').value=1;
+
   document.querySelectorAll('.tariff-card').forEach(c=>c.classList.remove('active'));
   document.querySelector(`[data-tariff="${t}"]`).classList.add('active');
   const tr=tariffs[t];
-  if(tr.fixed){state.quantity=10;document.getElementById('quantityBlock').classList.remove('visible');document.getElementById('topicsBlock').classList.remove('visible');}
-  else{renderQuantity(tr);document.getElementById('quantityBlock').classList.add('visible');document.getElementById('topicsBlock').classList.remove('visible');}
+  if(tr.fixed){
+    state.quantity=10;
+    document.getElementById('quantityBlock').classList.remove('visible');
+    document.getElementById('topicsBlock').classList.remove('visible');
+    document.getElementById('consultBlock').classList.remove('visible'); // в ТОП консультации уже включены
+  } else {
+    renderQuantity(tr);
+    document.getElementById('quantityBlock').classList.add('visible');
+    document.getElementById('topicsBlock').classList.remove('visible');
+    document.getElementById('consultBlock').classList.add('visible'); // показать блок консультаций
+  }
+  updateConsult();
   updateSummary();
 }
 
@@ -323,26 +446,67 @@ function updateTopicStates(){
 
 function updateSummary(){
   const t=state.tariff;
-  if(!t){['sumTariff','sumQty','sumDuration','sumGC','sumClub','sumConsult'].forEach(id=>document.getElementById(id).textContent='—');document.getElementById('sumTotal').textContent='0 ₽';document.getElementById('selectedTopicsBlock').style.display='none';return;}
-  const tr=tariffs[t];let total,qty;
-  if(tr.fixed){qty='10 консультаций';total=tr.price;}
-  else{qty=state.quantity?`${state.quantity} МК`:'—';total=(state.quantity||0)*tr.price;}
+  if(!t){
+    ['sumTariff','sumQty','sumDuration','sumGC','sumClub','sumConsult','sumMKprice'].forEach(id=>{
+      const el=document.getElementById(id);if(el)el.textContent='—';
+    });
+    document.getElementById('sumTotal').textContent='0 ₽';
+    document.getElementById('sumConsultRow').style.display='none';
+    document.getElementById('selectedTopicsBlock').style.display='none';
+    return;
+  }
+  const tr=tariffs[t];
+  let total, qtyText, mkSum = 0;
+
+  if(tr.fixed){
+    qtyText='10 консультаций';
+    total=tr.price;
+    mkSum=0;
+    document.getElementById('sumConsultRow').style.display='none';
+  } else {
+    qtyText=state.quantity?`${state.quantity} МК`:'—';
+    mkSum = (state.quantity||0) * tr.price;
+    total = mkSum;
+
+    // Консультации
+    if(state.consultEnabled && state.consultQty > 0){
+      const consSum = calcConsultSum(state.consultQty);
+      document.getElementById('sumConsult').textContent = `${state.consultQty} шт. · ${consSum.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('sumConsultRow').style.display='flex';
+      total += consSum;
+    } else {
+      document.getElementById('sumConsultRow').style.display='none';
+    }
+  }
+
   document.getElementById('sumTariff').textContent=tr.name;
-  document.getElementById('sumQty').textContent=qty;
+  document.getElementById('sumQty').textContent=qtyText;
   document.getElementById('sumDuration').textContent=tr.duration;
   document.getElementById('sumGC').textContent=tr.gc;
   document.getElementById('sumClub').textContent=tr.club;
-  document.getElementById('sumConsult').textContent=tr.consult;
+  document.getElementById('sumMKprice').textContent= mkSum > 0 ? mkSum.toLocaleString('ru-RU')+' ₽' : (tr.fixed?'150 000 ₽':'—');
   document.getElementById('sumTotal').textContent=total.toLocaleString('ru-RU')+' ₽';
+
   const blk=document.getElementById('selectedTopicsBlock'),list=document.getElementById('selectedTopicsList');
   if(state.selected.length){blk.style.display='block';list.innerHTML='';state.selected.forEach(id=>{const li=document.createElement('li');li.textContent=getLessonName(id);list.appendChild(li);});}
   else blk.style.display='none';
 }
 
 function toggleCompare(){document.getElementById('compareWrap').classList.toggle('visible');}
-function resetAll(){state={tariff:null,quantity:0,selected:[],currentSem:1};document.querySelectorAll('.tariff-card').forEach(c=>c.classList.remove('active'));document.getElementById('quantityBlock').classList.remove('visible');document.getElementById('topicsBlock').classList.remove('visible');updateSummary();window.scrollTo({top:0,behavior:'smooth'});}
+function resetAll(){
+  state={tariff:null,quantity:0,selected:[],currentSem:1,consultEnabled:false,consultQty:1};
+  document.querySelectorAll('.tariff-card').forEach(c=>c.classList.remove('active'));
+  document.getElementById('quantityBlock').classList.remove('visible');
+  document.getElementById('topicsBlock').classList.remove('visible');
+  document.getElementById('consultBlock').classList.remove('visible');
+  document.getElementById('consToggle').checked=false;
+  document.getElementById('consBox').classList.remove('visible');
+  document.getElementById('consQty').value=1;
+  updateSummary();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
 
-/* ===== PDF ЧЕРЕЗ CANVAS: браузер рисует кириллицу, картинка -> PDF ===== */
+/* ===== PDF ===== */
 const PW=1240, PH=1754, MG=90;
 const GREEN='#009e4f', BLACK='#111111', GRAY='#666666', LGRAY='#999999';
 let pages=[], ctx=null, cy=0;
@@ -378,7 +542,9 @@ async function downloadPDF(){
     pages=[];newPage();
     const tr=tariffs[state.tariff];
     const qty=state.quantity||0;
-    const total=state.tariff==='top'?150000:qty*tr.price;
+    const mkSum = state.tariff==='top'?150000:qty*tr.price;
+    const consSum = (state.tariff!=='top' && state.consultEnabled) ? calcConsultSum(state.consultQty) : 0;
+    const total = mkSum + consSum;
     const list=state.selected.map(id=>getLessonName(id));
 
     setFont(64,'800',GREEN);ctx.textAlign='left';ctx.fillText('СТИЛЕТИКА',MG,cy+50);cy+=78;
@@ -393,7 +559,7 @@ async function downloadPDF(){
       ['Срок прохождения:',tr.duration],
       ['Доступ к ГК:',tr.gc],
       ['Закрытый клуб:',tr.club],
-      ['Консультации:',tr.consult]
+      ['Включённые консультации:',tr.consult]
     ];
     rows.forEach(([lab,val])=>{
       ensure(44);
@@ -401,11 +567,22 @@ async function downloadPDF(){
       setFont(26,'700',BLACK);ctx.textAlign='right';ctx.fillText(String(val),PW-MG,cy);
       ctx.textAlign='left';cy+=44;
     });
+
+    // Доп. консультации (если выбраны)
+    if(consSum > 0){
+      ensure(44);
+      setFont(26,'normal',GREEN);ctx.textAlign='left';
+      ctx.fillText('Доп. консультации:',MG,cy);
+      setFont(26,'700',GREEN);ctx.textAlign='right';
+      ctx.fillText(`${state.consultQty} шт. · ${consSum.toLocaleString('ru-RU')} ₽`,PW-MG,cy);
+      ctx.textAlign='left';cy+=44;
+    }
+
     cy+=16;line(MG,cy,PW-MG,cy,GREEN,3);cy+=64;
 
     ensure(80);
     setFont(64,'800',GREEN);ctx.textAlign='center';
-    ctx.fillText(total.toLocaleString('ru-RU')+' руб.',PW/2,cy);
+    ctx.fillText(total.toLocaleString('ru-RU')+' ₽',PW/2,cy);
     ctx.textAlign='left';cy+=40;
     line(MG,cy,PW-MG,cy,'#cccccc',2);cy+=52;
 
@@ -419,6 +596,8 @@ async function downloadPDF(){
         lines.forEach((ln,i)=>{ctx.fillText(ln,MG+30,cy+i*34);});
         cy+=lines.length*34+14;
       });
+    }else if(state.tariff==='top'){
+      ensure(30);setFont(22,'normal',LGRAY);ctx.fillText('(консультационный формат — темы подбираются индивидуально)',MG,cy);cy+=30;
     }else{
       ensure(30);setFont(22,'normal',LGRAY);ctx.fillText('(темы не выбраны)',MG,cy);cy+=30;
     }
@@ -435,7 +614,8 @@ async function downloadPDF(){
       if(i>0)doc.addPage();
       doc.addImage(cv.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297,undefined,'FAST');
     });
-    const fname=`Stiletika_${tr.name}_${state.tariff==='top'?'TOP':qty+'MK'}.pdf`;
+    const consPart = state.tariff==='top'?'TOP':(consSum>0?`${qty}MK+${state.consultQty}KONS`:`${qty}MK`);
+    const fname=`Stiletika_${tr.name}_${consPart}.pdf`;
     doc.save(fname);
   }catch(err){
     alert('Ошибка при создании PDF: '+err.message);
