@@ -2,10 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<link rel="icon" type="image/png" sizes="512x512" href="/favicon.png?v=2">
-<link rel="apple-touch-icon" href="/favicon.png?v=2">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23B4FF00'/><rect x='41' y='14' width='26' height='13' fill='%23000000'/><rect x='16' y='27' width='26' height='26' fill='%23000000'/><rect x='42' y='42' width='38' height='38' fill='%23000000'/></svg>">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23B4FF00'/><rect x='41' y='14' width='26' height='13' fill='%23000000'/><rect x='16' y='27' width='26' height='26' fill='%23000000'/><rect x='42' y='42' width='38' height='38' fill='%23000000'/></svg>">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=3">
+<link rel="apple-touch-icon" href="favicon.png?v=3">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Стилетика — Конструктор курса</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -99,6 +97,8 @@ h2.sec span{color:#00E676}
 .summary-row:last-of-type{border-bottom:none}
 .summary-row .label{color:#aaa;flex-shrink:0}
 .summary-row .value{font-weight:600;text-align:right}
+.summary-row.included-row .label{color:#00E676}
+.summary-row.included-row .value{color:#00E676}
 .summary-row.total-row{border-top:2px solid #00E676;margin-top:8px;padding-top:16px;font-size:17px}
 .summary-row.total-row .label{color:#fff;font-weight:700}
 .summary-row.total-row .value{color:#00E676;font-weight:800;font-size:22px}
@@ -108,6 +108,9 @@ h2.sec span{color:#00E676}
 .selected-topics ul{list-style:none}
 .selected-topics li{padding:5px 0 5px 20px;position:relative;font-size:14px;color:#ddd}
 .selected-topics li::before{content:'•';position:absolute;left:0;color:#00E676}
+.selected-topics li.included::before{content:'✓';font-weight:700}
+.selected-topics li.included{color:#00E676}
+.selected-topics li.extra::before{content:'+';font-weight:700}
 .actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .reset-btn,.print-btn{flex:1;min-width:160px;background:#2a2a2a;color:#fff;border:2px solid #3a3a3a;border-radius:12px;padding:16px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s;text-align:center}
 .reset-btn:hover,.print-btn:hover{border-color:#00E676;background:#1a1a1a}
@@ -190,7 +193,7 @@ h2.sec span{color:#00E676}
     <div id="topicsContainer"></div>
   </div>
 
-  <!-- НОВЫЙ БЛОК: Консультации -->
+  <!-- БЛОК: Консультации -->
   <div class="consult-block" id="consultBlock">
     <h2 class="sec">5. Личные <span>консультации</span></h2>
     <p style="color:#aaa;margin-bottom:18px;font-size:14px">Добавьте персональные встречи с преподавателем — для глубокого разбора вашего проекта, бизнес-задач или портфолио.</p>
@@ -236,12 +239,18 @@ h2.sec span{color:#00E676}
     <div class="summary-row"><span class="label">Срок прохождения:</span><span class="value" id="sumDuration">—</span></div>
     <div class="summary-row"><span class="label">Доступ к ГК:</span><span class="value" id="sumGC">—</span></div>
     <div class="summary-row"><span class="label">Закрытый клуб:</span><span class="value" id="sumClub">—</span></div>
+    <div class="summary-row included-row" id="sumIncludedRow" style="display:none"><span class="label">Включённые консультации:</span><span class="value" id="sumIncluded">—</span></div>
     <div class="summary-row" id="sumConsultRow" style="display:none"><span class="label">Доп. консультации:</span><span class="value" id="sumConsult">—</span></div>
     <div class="summary-row"><span class="label">Стоимость МК:</span><span class="value" id="sumMKprice">—</span></div>
     <div class="summary-row total-row"><span class="label">Итого:</span><span class="value" id="sumTotal">0 ₽</span></div>
     <div class="selected-topics" id="selectedTopicsBlock" style="display:none">
       <h3>Выбранные темы:</h3>
       <ul id="selectedTopicsList"></ul>
+    </div>
+    <!-- НОВЫЙ БЛОК: консультации под списком тем -->
+    <div class="selected-topics" id="consultSummaryBlock" style="display:none">
+      <h3>Консультации:</h3>
+      <ul id="consultSummaryList"></ul>
     </div>
   </div>
 
@@ -328,7 +337,6 @@ function updateConsult(){
   state.consultQty = v;
   const sum = calcConsultSum(v);
   document.getElementById('consTotal').textContent = sum.toLocaleString('ru-RU') + ' ₽';
-  // подсветка карточки
   document.getElementById('pcard1').classList.toggle('active', v < 5);
   document.getElementById('pcard2').classList.toggle('active', v >= 5);
 }
@@ -382,12 +390,12 @@ function selectTariff(t){
     state.quantity=10;
     document.getElementById('quantityBlock').classList.remove('visible');
     document.getElementById('topicsBlock').classList.remove('visible');
-    document.getElementById('consultBlock').classList.remove('visible'); // в ТОП консультации уже включены
+    document.getElementById('consultBlock').classList.remove('visible');
   } else {
     renderQuantity(tr);
     document.getElementById('quantityBlock').classList.add('visible');
     document.getElementById('topicsBlock').classList.remove('visible');
-    document.getElementById('consultBlock').classList.add('visible'); // показать блок консультаций
+    document.getElementById('consultBlock').classList.add('visible');
   }
   updateConsult();
   updateSummary();
@@ -450,17 +458,24 @@ function updateTopicStates(){
 
 function updateSummary(){
   const t=state.tariff;
+  const inclRow=document.getElementById('sumIncludedRow');
+  const consBlock=document.getElementById('consultSummaryBlock');
+  const consList=document.getElementById('consultSummaryList');
+
   if(!t){
-    ['sumTariff','sumQty','sumDuration','sumGC','sumClub','sumConsult','sumMKprice'].forEach(id=>{
+    ['sumTariff','sumQty','sumDuration','sumGC','sumClub','sumConsult','sumMKprice','sumIncluded'].forEach(id=>{
       const el=document.getElementById(id);if(el)el.textContent='—';
     });
     document.getElementById('sumTotal').textContent='0 ₽';
     document.getElementById('sumConsultRow').style.display='none';
+    inclRow.style.display='none';
+    consBlock.style.display='none';
     document.getElementById('selectedTopicsBlock').style.display='none';
     return;
   }
   const tr=tariffs[t];
   let total, qtyText, mkSum = 0;
+  const includedText = (tr.consult && tr.consult!=='—') ? tr.consult : '';
 
   if(tr.fixed){
     qtyText='10 консультаций';
@@ -472,7 +487,6 @@ function updateSummary(){
     mkSum = (state.quantity||0) * tr.price;
     total = mkSum;
 
-    // Консультации
     if(state.consultEnabled && state.consultQty > 0){
       const consSum = calcConsultSum(state.consultQty);
       document.getElementById('sumConsult').textContent = `${state.consultQty} шт. · ${consSum.toLocaleString('ru-RU')} ₽`;
@@ -481,6 +495,14 @@ function updateSummary(){
     } else {
       document.getElementById('sumConsultRow').style.display='none';
     }
+  }
+
+  // Включённые консультации — строка в итоге
+  if(includedText){
+    inclRow.style.display='flex';
+    document.getElementById('sumIncluded').textContent = includedText + ' · 0 ₽';
+  } else {
+    inclRow.style.display='none';
   }
 
   document.getElementById('sumTariff').textContent=tr.name;
@@ -494,6 +516,26 @@ function updateSummary(){
   const blk=document.getElementById('selectedTopicsBlock'),list=document.getElementById('selectedTopicsList');
   if(state.selected.length){blk.style.display='block';list.innerHTML='';state.selected.forEach(id=>{const li=document.createElement('li');li.textContent=getLessonName(id);list.appendChild(li);});}
   else blk.style.display='none';
+
+  // Блок консультаций ПОД списком тем: включённая + доп.
+  consList.innerHTML='';
+  let hasCons=false;
+  if(includedText){
+    hasCons=true;
+    const li=document.createElement('li');
+    li.className='included';
+    li.textContent='Включено в тариф: '+includedText+' — бесплатно';
+    consList.appendChild(li);
+  }
+  if(!tr.fixed && state.consultEnabled && state.consultQty>0){
+    hasCons=true;
+    const cs=calcConsultSum(state.consultQty);
+    const li=document.createElement('li');
+    li.className='extra';
+    li.textContent=`Дополнительно: ${state.consultQty} шт. · ${cs.toLocaleString('ru-RU')} ₽ (${state.consultQty>=5?'4 000':'5 000'} ₽/шт)`;
+    consList.appendChild(li);
+  }
+  consBlock.style.display=hasCons?'block':'none';
 }
 
 function toggleCompare(){document.getElementById('compareWrap').classList.toggle('visible');}
@@ -572,7 +614,6 @@ async function downloadPDF(){
       ctx.textAlign='left';cy+=44;
     });
 
-    // Доп. консультации (если выбраны)
     if(consSum > 0){
       ensure(44);
       setFont(26,'normal',GREEN);ctx.textAlign='left';
@@ -600,8 +641,30 @@ async function downloadPDF(){
         lines.forEach((ln,i)=>{ctx.fillText(ln,MG+30,cy+i*34);});
         cy+=lines.length*34+14;
       });
+      // Консультации под списком тем в PDF
+      const includedText=(tr.consult&&tr.consult!=='—')?tr.consult:'';
+      if(includedText||consSum>0){
+        ensure(50);cy+=10;
+        setFont(26,'normal',GRAY);ctx.fillText('Консультации:',MG,cy);cy+=40;
+        if(includedText){
+          ensure(34);
+          setFont(24,'normal',GREEN);ctx.fillText('✓',MG,cy);
+          setFont(24,'normal',BLACK);ctx.fillText('Включено в тариф: '+includedText+' — бесплатно',MG+30,cy);
+          cy+=34;
+        }
+        if(consSum>0){
+          ensure(34);
+          setFont(24,'normal',GREEN);ctx.fillText('+',MG,cy);
+          setFont(24,'normal',BLACK);ctx.fillText(`Дополнительно: ${state.consultQty} шт. · ${consSum.toLocaleString('ru-RU')} ₽`,MG+30,cy);
+          cy+=34;
+        }
+      }
     }else if(state.tariff==='top'){
       ensure(30);setFont(22,'normal',LGRAY);ctx.fillText('(консультационный формат — темы подбираются индивидуально)',MG,cy);cy+=30;
+      ensure(34);
+      setFont(24,'normal',GREEN);ctx.fillText('✓',MG,cy);
+      setFont(24,'normal',BLACK);ctx.fillText('Включено в тариф: 10 личных консультаций — бесплатно',MG+30,cy);
+      cy+=34;
     }else{
       ensure(30);setFont(22,'normal',LGRAY);ctx.fillText('(темы не выбраны)',MG,cy);cy+=30;
     }
