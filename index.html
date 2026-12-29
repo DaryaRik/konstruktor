@@ -284,7 +284,6 @@ for(const sem of [1,2]){
   }
 }
 
-// ТАРИФЫ: 1=Старт, 2=Продвижение, 3=Специалист, 4=Эксперт, 5=ТОП
 const tariffs={
 1:{name:'Старт',price:8000,min:1,max:5,duration:'2-3 недели',gc:'3 месяца',club:'3 месяца',consult:0},
 2:{name:'Продвижение',price:6000,min:6,max:10,duration:'1-1,5 месяца',gc:'3 месяца',club:'3 месяца',consult:0},
@@ -293,7 +292,6 @@ const tariffs={
 5:{name:'ТОП',price:150000,duration:'1 месяц',gc:'6 месяцев',club:'6 месяцев',consult:10,fixed:true}
 };
 
-// Сколько включённых консультаций по тарифу и количеству МК
 function getIncludedConsult(tariffId,qty){
   const tr=tariffs[tariffId];
   if(!tr) return 0;
@@ -303,7 +301,6 @@ function getIncludedConsult(tariffId,qty){
   return n;
 }
 
-// Текст включённых консультаций для итога
 function getIncludedText(tariffId,qty){
   const tr=tariffs[tariffId];
   if(!tr) return '';
@@ -553,11 +550,59 @@ function resetAll(){
 const PW=1240,PH=1754,MG=90;
 const GREEN='#009e4f',BLACK='#111111',GRAY='#666666',LGRAY='#999999';
 let pages=[],ctx=null,cy=0;
-function newPage(){const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,PW,PH);ctx.textBaseline='alphabetic';pages.push(cv);cy=MG;}
+
+function newPage(){
+  const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;
+  ctx=cv.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,PW,PH);
+  ctx.textBaseline='alphabetic';
+  pages.push(cv);cy=MG;
+  // «Приложение №1» в правом верхнем углу
+  ctx.font='700 26px Inter, Arial, sans-serif';
+  ctx.fillStyle=GRAY;
+  ctx.textAlign='right';
+  ctx.fillText('Приложение №1',PW-MG,MG-28);
+  ctx.textAlign='left';
+}
+
 function setFont(size,weight,color){ctx.font=`${weight||'normal'} ${size}px Inter, Arial, sans-serif`;ctx.fillStyle=color;}
 function line(x1,y1,x2,y2,color,w){ctx.strokeStyle=color;ctx.lineWidth=w||2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
 function ensure(h){if(cy+h>PH-MG)newPage();}
 function wrap(str,maxW,size,weight){setFont(size,weight,BLACK);const words=String(str).split(' ');const out=[];let cur='';words.forEach(w=>{const test=cur?cur+' '+w:w;if(ctx.measureText(test).width>maxW&&cur){out.push(cur);cur=w;}else cur=test;});if(cur)out.push(cur);return out;}
+
+// Блок подписей: Заказчик / Исполнитель (оба — пустые поля)
+function drawSignatureBlock(){
+  ensure(200);
+  cy+=30;
+  line(MG,cy,PW-MG,cy,'#cccccc',2);
+  cy+=32;
+  setFont(22,'700',BLACK);
+  ctx.textAlign='center';
+  ctx.fillText('Подписи сторон',PW/2,cy);
+  cy+=30;
+
+  const colW=(PW-MG*2-60)/2;
+  const leftX=MG;
+  const rightX=MG+colW+60;
+  const signY=cy+40;
+
+  // Левая колонка — Заказчик (пустое поле)
+  setFont(18,'600',GRAY);ctx.textAlign='left';
+  ctx.fillText('Заказчик:',leftX,cy);
+  line(leftX,signY,leftX+colW,signY,BLACK,2);
+  setFont(16,'normal',LGRAY);
+  ctx.fillText('(подпись / расшифровка)',leftX+10,signY-10);
+
+  // Правая колонка — Исполнитель (пустое поле)
+  setFont(18,'600',GRAY);ctx.textAlign='left';
+  ctx.fillText('Исполнитель:',rightX,cy);
+  line(rightX,signY,rightX+colW,signY,BLACK,2);
+  setFont(16,'normal',LGRAY);
+  ctx.fillText('(подпись / расшифровка)',rightX+10,signY-10);
+
+  ctx.textAlign='left';
+  cy+=90;
+}
 
 async function downloadPDF(){
   if(!state.tariff){alert('Сначала выбери тариф');return;}
@@ -623,6 +668,8 @@ async function downloadPDF(){
       ensure(30);setFont(22,'normal',LGRAY);ctx.fillText('(консультационный формат — темы подбираются индивидуально)',MG,cy);cy+=30;
       ensure(34);setFont(24,'normal',GREEN);ctx.fillText('✓',MG,cy);setFont(24,'normal',BLACK);ctx.fillText('Включено в тариф: 10 личных консультаций — бесплатно',MG+30,cy);cy+=34;
     }else{ensure(30);setFont(22,'normal',LGRAY);ctx.fillText('(темы не выбраны)',MG,cy);cy+=30;}
+
+    drawSignatureBlock();
 
     pages.forEach((cv,i)=>{const c2=cv.getContext('2d');c2.font='normal 18px Inter, Arial, sans-serif';c2.fillStyle=LGRAY;c2.textAlign='left';c2.textBaseline='alphabetic';c2.fillText('Стилетика · школа цифровых профессий  ·  стр. '+(i+1)+' из '+pages.length,MG,PH-40);});
     const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',orientation:'portrait'});
